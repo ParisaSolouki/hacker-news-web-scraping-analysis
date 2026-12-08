@@ -1,84 +1,123 @@
-# 📰 Hacker News Web Scraping & Simple Analysis (Python)
+# 📰 Hacker News – Web Scraping & Engagement Analysis
 
 ## 📌 Project Overview
 
-This project demonstrates how to scrape real-world data from a live website using Python.
-It started as a **single-page web scraping exercise** and was later extended to support
-**multi-page scraping, data cleaning, and simple analysis**.
+This mini project focuses on extracting, processing, and analyzing Hacker News post data using Python, BeautifulSoup, and pandas.
 
-The goal of this project is to practice:
-- Web scraping fundamentals
-- Understanding real HTML structures
-- Handling missing and messy data
-- Performing basic exploratory data analysis
+The project combines multi-page web scraping with exploratory data analysis to examine post popularity and user engagement.
 
----
+The main objectives are to:
 
-## 🚀 Project Evolution
-
-- **Initial version**
-  - Scraped the Hacker News front page (single page)
-  - Extracted structured data and saved it to CSV
-
-- **Current version**
-  - Supports scraping multiple pages dynamically
-  - Cleans text data and extracts numeric features
-  - Sorts posts by popularity (score)
-  - Categorizes posts into High / Medium / Low popularity
-  - Performs simple groupby analysis on user engagement (comments)
-  - Exports analytical summary to CSV
-
-This evolution reflects a progression from pure data collection
-to basic data understanding and analysis.
+- Collect structured data from multiple web pages
+- Clean and transform extracted data
+- Categorize posts based on popularity
+- Analyze user engagement across popularity categories
+- Export structured data and analytical summaries
 
 ---
 
-## 🔍 Data Extracted
+## 🧠 Key Techniques
 
-For each Hacker News post, the script collects:
-
-- **Rank** – Position of the news item
-- **Title** – News headline
-- **Link** – URL of the article
-- **Score** – Number of upvotes (text + numeric)
-- **Author** – Username of the submitter
-- **Age** – Time since submission
-- **Comments** – Number of comments (text + numeric)
-
-Additional engineered features:
-- `Score_num`
-- `Comments_num`
-- `Score_Category` (High / Medium / Low)
+- Multi-page web scraping
+- HTTP requests
+- HTML parsing
+- Pagination handling
+- Data extraction
+- Data cleaning and transformation
+- Feature extraction
+- Exploratory data analysis (EDA)
+- Data segmentation and aggregation
+- CSV export
 
 ---
 
-## 📊 Analysis Performed
+## 🔍 Data Source
 
-- Sorting posts by score
-- Categorizing posts by popularity
-- Counting posts per category
-- Calculating average number of comments per category
+- **Website:** [Hacker News](https://news.ycombinator.com/)
+- **Data format:** HTML
+- **Collection method:** Multi-page web scraping
 
-These analyses provide basic insights into post popularity
-and user engagement on Hacker News.
+The scraper collects post-level information across multiple Hacker News pages.
 
 ---
 
-## 🛠 Tools & Libraries Used
+## 📊 Data Extracted
 
-- Python
-- `requests`
-- `BeautifulSoup` (`bs4`)
-- `pandas`
+For each Hacker News post, the following fields are collected:
+
+| Field | Description |
+|---|---|
+| Rank | Position of the post |
+| Title | Post headline |
+| Link | Article URL |
+| Score | Number of upvotes |
+| Author | Username of the submitter |
+| Age | Time since submission |
+| Comments | Number of comments |
+
+### Derived Features
+
+- `Score_num` — Numeric representation of post scores
+- `Comments_num` — Numeric representation of comment counts
+- `Score_Category` — Post popularity classification (High, Medium, Low)
 
 ---
 
-## 📂 Project Structure
+## 🛠 Tools & Technologies
 
-```text
-Hacker-News-Web-Scraping/
-│
-├── hackernews_single_page.py      # initial version
-├── hackernews_analysis.py         # multi-page scraping + analysis
-├── summary_by_score_category.csv  # analysis output
-└── README.md
+- **Python** — Data extraction, processing, and analysis
+- **requests** — HTTP requests
+- **BeautifulSoup** — HTML parsing and data extraction
+- **pandas** — Data cleaning, transformation, and aggregation
+
+---
+
+## 🔄 Project Workflow
+
+### 1. Data Collection
+
+- Retrieve HTML content from Hacker News
+- Navigate through multiple pages
+- Extract relevant post-level information
+
+### 2. Data Preparation
+
+- Clean extracted text fields
+- Handle missing values
+- Convert scores and comment counts into numeric values
+- Organize records into a structured pandas DataFrame
+
+### 3. Popularity Segmentation
+
+- Sort posts by score
+- Classify posts into High, Medium, and Low popularity categories
+- Prepare categorized data for comparative analysis
+
+### 4. Exploratory Data Analysis
+
+- Calculate the number of posts in each popularity category
+- Calculate average comment counts by category
+- Compare user engagement across popularity levels
+
+### 5. Data Export
+
+- Export structured post data to CSV
+- Export aggregated engagement statistics by popularity category
+
+---
+
+## 📈 Analysis Objectives
+
+The analysis focuses on answering the following questions:
+
+- Which posts receive the highest scores within the collected dataset?
+- How are posts distributed across popularity categories?
+- How does average user engagement vary across popularity categories?
+
+---
+
+## 📋 Project Summary
+
+This project demonstrates a multi-page web scraping and data analysis workflow, from extracting unstructured HTML content to generating structured datasets and analytical summaries.
+
+The analysis focuses on understanding post popularity and comparing user engagement across different popularity levels on Hacker News.
